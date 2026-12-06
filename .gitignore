@@ -1,0 +1,6 @@
+inventory.exe
+inventory
+checker.exe
+checker
+runs/
+*.o
