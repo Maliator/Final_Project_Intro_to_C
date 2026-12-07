@@ -201,6 +201,13 @@ is at least N, B is sold at P% of its price. A
 new promotion replaces the old one.
 */
 int promoCmnd(Store* s, char* a, int n, char* b, int p) {
+    s->hasPromo = 1;
+    
+    strcpy(s->promoA, a);
+    strcpy(s->promoB, b);
+    s->promoN = n;
+    s->promoP = p;
+
     printf("OK PROMO\n");
     return 0;
 }
