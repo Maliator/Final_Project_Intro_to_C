@@ -40,7 +40,6 @@ typedef struct Store {
     int revenue, cogs, giftCost;
 } Store;
 
-
 int productStock(Product* product);
 
 int productValue(Product* product);
@@ -54,7 +53,22 @@ Product* storeGetProduct(Store* s, char* pid, char* name);
 // 
 Batch* storeAddBatch(Store* s, Product* product, int qty, int unitCost);
 
+Cart* storeFindCart(Store* s, char* cid);
+
+CartItem* storeFindItem(Cart* cart, char* pid);
+
+void closeCart(Store* s, Cart* cart);
+
+// takes stock from batches and frees empty batches
+// returns the cost of the units taken
+int takeStock(Product* product, int qty);
+
+// Returns the percentage discount of the current item in the cart
+int promoPercent(Store* s, Cart* cart, CartItem* item);
+
 void storeClear(Store* s);
+
+//-----------------------------------------COMMANDS-----------------------------------------//
 
 /*
 Sets or updates the selling price of a 
