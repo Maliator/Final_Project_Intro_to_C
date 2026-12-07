@@ -1,4 +1,5 @@
-// store.h
+// store.h - Core data model of the store (products, FIFO batches, carts,
+// totals) and the operations on these linked lists.
 
 #ifndef STORE_H
 #define STORE_H
@@ -11,7 +12,7 @@ typedef struct Batch {
 } Batch;
 
 typedef struct Product {
-    char pid[16];              // IDs are text like "P001", not ints
+    char pid[16];
     char name[32];
     int price;                 // -1 means "no price yet"
     Batch *head, *tail;        // FIFO queue: head = oldest batch
@@ -40,84 +41,38 @@ typedef struct Store {
     int revenue, cogs, giftCost;
 } Store;
 
-int productStock(Product* product);
-
-int productValue(Product* product);
-
-// Find a product by product ID
+// Returns the product with this ID, or NULL if it does not exist.
 Product* storeFindProduct(Store* s, char* pid);
 
-// Finds or creates a product
+// Returns the product with this ID. If it does not exist, creates it without
+// a price and inserts it in ID order. Returns NULL if allocation fails.
 Product* storeGetProduct(Store* s, char* pid, char* name);
 
-// 
+// Appends a batch with the next global batch ID to the product's queue.
+// Returns NULL if allocation fails.
 Batch* storeAddBatch(Store* s, Product* product, int qty, int unitCost);
 
+// Returns the open cart with this ID, or NULL if there is none.
 Cart* storeFindCart(Store* s, char* cid);
 
-CartItem* storeFindItem(Cart* cart, char* pid);
+// Unlinks an open cart from the store and frees it and its items.
+void storeRemoveCart(Store* s, Cart* cart);
 
-void closeCart(Store* s, Cart* cart);
-
-// takes stock from batches and frees empty batches
-// returns the cost of the units taken
-int takeStock(Product* product, int qty);
-
-// Returns the percentage discount of the current item in the cart
-int promoPercent(Store* s, Cart* cart, CartItem* item);
-
+// Frees all products, batches and carts.
 void storeClear(Store* s);
 
-//-----------------------------------------COMMANDS-----------------------------------------//
+// Returns the total quantity left across all batches of a product.
+int productStock(Product* product);
 
-/*
-Sets or updates the selling price of a 
-product.
-*/
-int priceCmnd(Store* s, char* pid, int price);
+// Returns the stock value: sum of qty * unitCost over all batches.
+int productValue(Product* product);
 
-/*
-Sets the promotion: when the quantity of A 
-is at least N, B is sold at P% of its price. A 
-new promotion replaces the old one.
-*/
-int promoCmnd(Store* s, char* a, int n, char* b, int p);
+// Takes qty units from the oldest batches first and frees emptied batches.
+// The caller must check that there is enough stock.
+// Returns the total cost of the units taken.
+int productTakeStock(Product* product, int qty);
 
-/*
-Creates an empty cart.
-*/
-int cartCmnd(Store* s, char* cid);
-
-/*
-Adds a product to the cart, adding up 
-quantities. Does not check price or stock 
-and does not reserve stock.
-*/
-int addCmnd(Store* s, char* cid, char* pid, int qty);
-
-/*
-Checks out as described in Section 3. An 
-existing cart is closed whether checkout 
-succeeds or fails.
-*/
-int checkoutCmnd(Store* s, char* cid);
-
-/*
-Shows the price, stock and batches of a 
-product.
-*/
-int queryCmnd(Store* s, char* pid);
-
-/*
-Shows the stock value and the accumulated 
-profit and loss.
-*/
-int reportCmnd(Store* s);
-
-/*
-Frees all dynamic memory and ends the 
-program; main must return 0.
-*/
-int quitCmnd(Store* s);
+// Returns the cart's entry for this product, or NULL if it is not in the cart.
+CartItem* cartFindItem(Cart* cart, char* pid);
 
 #endif

@@ -1,4 +1,4 @@
-// storage.c
+// storage.c - File input and output for IMPORT, SAVE and LOAD.
 
 #include "storage.h"
 #include "store.h"
@@ -6,13 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-
-/*
-Imports a stock file and creates products as 
-needed. New products have no price yet.
-*/
-int importCmnd(Store* s, char* fileName) {
+int cmndImport(Store* s, char* fileName) {
     FILE *file = fopen(fileName, "r");
     if (file == NULL) {
         printf("ERR FILE_OPEN\n");
@@ -22,29 +16,31 @@ int importCmnd(Store* s, char* fileName) {
     int batches = 0;
     char buf[256];
 
+    // for each line of the file
     while(fgets(buf, sizeof(buf), file) != NULL) {
         char* namePtr = strstr(buf, "###") + 3;
         char* qtyPtr = strstr(buf, "@@@") + 3;
         char* unitCostPtr = strstr(buf, "&&&") + 3;
 
-        // pid
+        // read pid
         char pid[16];
         int pidLen = namePtr-buf-3;
         strncpy(pid, buf, pidLen);
         pid[pidLen] = '\0';
 
-        // name
+        // read name
         char name[32];
         int nameLen = qtyPtr-namePtr-3;
         strncpy(name, namePtr, nameLen);
         name[nameLen] = '\0';
 
-        // qty
+        // read qty
         int qty = atoi(qtyPtr);
 
-        // unit cost
+        // read unit cost
         int unitCost = atoi(unitCostPtr);
 
+        // add batch
         Product* product = storeGetProduct(s, pid, name);
         storeAddBatch(s, product, qty, unitCost);
         batches++;
@@ -55,21 +51,13 @@ int importCmnd(Store* s, char* fileName) {
     return 0;
 }
 
-/*
-Saves the system data to the given file. 
-Carts are not saved.
-*/
-int saveCmnd(Store* s, char* fileName) {
+int cmndSave(Store* s, char* fileName) {
     FILE *file = fopen(fileName, "w");
     printf("OK SAVE\n");
     return 0;
 }
 
-/*
-Replaces the current data with the data in 
-the file. On success, all carts are closed.
-*/
-int loadCmnd(Store* s, char* fileName) {
+int cmndLoad(Store* s, char* fileName) {
     FILE *file = fopen(fileName, "r");
     printf("OK LOAD\n");
     return 0;
