@@ -62,10 +62,41 @@ static int sellItems(Store* s, Cart* cart, int* total, int* cost) {
     }
 }
 
+// Returns the product to give as the next gift: the smallest "price − unit cost of its oldest batch"
+// Returns NULL if none qualifies.
+static Product* chooseGift(Store* s) {
+    Product* best = NULL;
+    int lowestProfit = INT_MAX;
+    for(Product* cur = s->products; cur != NULL; cur = cur->next) {
+        if (cur->price != -1 && productStock(cur) != 0) {
+            int profit = cur->price - cur->head->unitCost;
+            if (profit < lowestProfit) {
+                best = cur;
+                lowestProfit = profit;
+            }
+        }
+    }
+    return best;
+}
+
 // Prints the gift lines and returns the cost of the gifts.
 static int giveGifts(Store* s, int total) {
-    printf("GIFT none\n");
-    return 0;
+    int giftsOwed = total/1000;
+    int totalCost = 0;
+
+    int giftCount = 0;
+    while(giftCount < giftsOwed) {
+        Product* gift = chooseGift(s);
+        if (gift == NULL) break;
+        int unitCost = productTakeStock(gift, 1);
+        printf("GIFT %s @%d\n", gift->pid, unitCost);
+        totalCost += unitCost; 
+        giftCount++;
+    }
+
+    if (giftCount == 0) printf("GIFT none\n");
+    if (giftCount < giftsOwed) printf("GIFT_SHORT %d\n", giftsOwed - giftCount);
+    return totalCost;
 }
 
 int cmndCheckout(Store* s, char* cid) {
