@@ -48,9 +48,13 @@ Product* storeFindProduct(Store* s, char* pid);
 // a price and inserts it in ID order. Returns NULL if allocation fails.
 Product* storeGetProduct(Store* s, char* pid, char* name);
 
+// Appends a batch with explicit batch ID to the product's queue.
+// Returns NULL if allocation fails.
+Batch* stoerAddBatch(Store* s, Product* product, int id, int qty, int unitCost);
+
 // Appends a batch with the next global batch ID to the product's queue.
 // Returns NULL if allocation fails.
-Batch* storeAddBatch(Store* s, Product* product, int qty, int unitCost);
+Batch* storeAppendBatch(Store* s, Product* product, int qty, int unitCost);
 
 // Returns the open cart with this ID, or NULL if there is none.
 Cart* storeFindCart(Store* s, char* cid);

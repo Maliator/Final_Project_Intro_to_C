@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 
 // Returns the percentage of the original price charged for this item:
 // the promotion's P if it applies, otherwise 100.
@@ -60,6 +61,8 @@ static int sellItems(Store* s, Cart* cart, int* total, int* cost) {
         *cost += productTakeStock(product, curItem->qty);
         *total += subtotal;
     }
+
+    return 0;
 }
 
 // Returns the product to give as the next gift: the smallest "price − unit cost of its oldest batch"

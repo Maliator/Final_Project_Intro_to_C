@@ -44,23 +44,26 @@ Product* storeGetProduct(Store* s, char* pid, char* name) {
     return product;    
 }
 
-Batch* storeAddBatch(Store* s, Product* product, int qty, int unitCost) {
+Batch* stoerAddBatch(Store* s, Product* product, int id, int qty, int unitCost) {
     // create batch
     Batch* batch = calloc(1, sizeof(Batch));
     if (batch == NULL) return NULL;
 
     // initialize batch
+    batch->id = id;
     batch->qty = qty;
     batch->unitCost = unitCost;
     
     // insert into linked list
-    batch->id = s->nextBatchId;
-    s->nextBatchId++;
     if (product->tail == NULL) product->head = batch;   // If no batches exist yet
     else (product->tail->next = batch);
     product->tail = batch;
 
     return batch;
+}
+
+Batch* storeAppendBatch(Store* s, Product* product, int qty, int unitCost) {
+    return stoerAddBatch(s, product, s->nextBatchId++, qty, unitCost);
 }
 
 Cart* storeFindCart(Store* s, char* cid) {
@@ -118,6 +121,10 @@ void storeClear(Store* s) {
         nextCart = curCart->next;
         free(curCart);
     }
+
+    // leave valid empty store behind
+    memset(s, 0, sizeof(*s));
+    s->nextBatchId = 1;
 }
 
 int productStock(Product* product) {
