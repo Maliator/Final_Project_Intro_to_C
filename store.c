@@ -1,7 +1,6 @@
 // store.c - Implementation of the data model declared in store.h.
 
 #include "store.h"
-#include "storage.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -44,7 +43,7 @@ Product* storeGetProduct(Store* s, char* pid, char* name) {
     return product;    
 }
 
-Batch* stoerAddBatch(Store* s, Product* product, int id, int qty, int unitCost) {
+Batch* productAddBatch(Product* product, int id, int qty, int unitCost) {
     // create batch
     Batch* batch = calloc(1, sizeof(Batch));
     if (batch == NULL) return NULL;
@@ -63,7 +62,7 @@ Batch* stoerAddBatch(Store* s, Product* product, int id, int qty, int unitCost) 
 }
 
 Batch* storeAppendBatch(Store* s, Product* product, int qty, int unitCost) {
-    return stoerAddBatch(s, product, s->nextBatchId++, qty, unitCost);
+    return productAddBatch(product, s->nextBatchId++, qty, unitCost);
 }
 
 Cart* storeFindCart(Store* s, char* cid) {

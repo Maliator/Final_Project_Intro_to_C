@@ -165,7 +165,7 @@ int cmndLoad(Store* s, char* fileName) {
         readNextLine(file, buf, sizeof(buf));
         sscanf(buf, "%15s %d %d %d", pid, &batchId, &qty, &unitCost);
         Product* product = storeFindProduct(s, pid);
-        stoerAddBatch(s, product, batchId, qty, unitCost);
+        productAddBatch(product, batchId, qty, unitCost);
     }
 
     fclose(file);

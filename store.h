@@ -50,7 +50,7 @@ Product* storeGetProduct(Store* s, char* pid, char* name);
 
 // Appends a batch with explicit batch ID to the product's queue.
 // Returns NULL if allocation fails.
-Batch* stoerAddBatch(Store* s, Product* product, int id, int qty, int unitCost);
+Batch* productAddBatch(Product* product, int id, int qty, int unitCost);
 
 // Appends a batch with the next global batch ID to the product's queue.
 // Returns NULL if allocation fails.
