@@ -131,7 +131,7 @@ int cmndLoad(Store* s, char* fileName) {
     sscanf(buf, "PRODUCTS %d", &productCount);
     for (int i = 0; i < productCount; i++) {
         int price;
-        char pid[16], name[32];
+        char pid[16], name[64];
 
         readNextLine(file, buf, sizeof(buf));
         sscanf(buf, "%15s %d", pid, &price);

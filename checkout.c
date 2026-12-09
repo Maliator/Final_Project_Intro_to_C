@@ -10,7 +10,7 @@
 // Returns the percentage of the original price charged for this item:
 // the promotion's P if it applies, otherwise 100.
 static int promoPercent(Store* s, Cart* cart, CartItem* item) {
-    // if no promo or promo does't apply
+    // if no promo or promo doesn't apply
     if (!s->hasPromo || strcmp(item->pid, s->promoB) != 0) return 100;
 
     // if there are more than N products of product A
